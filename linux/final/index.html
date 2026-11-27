@@ -135,16 +135,17 @@ sudo chmod +x /sbin/reset-user.sh
                   <pre><code>
 [Unit]
 Description=Restore user Padawan
-DefaultDependencies=no
-Before=shutdown.target
+After=local-fs.target display-manager.service
 
 [Service]
 Type=oneshot
-ExecStart=/sbin/reset-user.sh
-TimeoutStartSec=0
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/sbin/reset-user.sh
+TimeoutStopSec=120
 
 [Install]
-WantedBy=shutdown.target
+WantedBy=multi-user.target
                   </code></pre>
 
                   <h3>Habilitando o serviço</h3>
