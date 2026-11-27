@@ -45,21 +45,13 @@ cp /home/padawan/Downloads/policies.json "$HOME/.local/share/flatpak/extension/o
                   <p>Conteúdo de <code>policies.json</code>
                   <pre><code>
 {
-   "policies": {
-    "ExtensionSettings": {
-      "*": {
-        "blocked_install_message": "Instalação bloqueada por políticas de segurança.",
-        "installation_mode": "blocked"
-      }
-    },
-    "AppAutoUpdate": false,
-    "BackgroundAppUpdate": false,
-    "DisableAppUpdate": false,
-    "DisableDefaultBrowserAgent": true,
-    "DontCheckDefaultBrowser": true,
-    "SanitizeOnShutdown": true,
-    "BlockAboutAddons": true
-  }
+ "policies": {
+  "AppAutoUpdate": false,
+  "BackgroundAppUpdate": false,
+  "DisableAppUpdate": true,
+  "DisableDefaultBrowserAgent": true,
+  "DontCheckDefaultBrowser": true
+ }
 }
                   </code></pre>
                   <p>
