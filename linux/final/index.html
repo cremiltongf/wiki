@@ -36,12 +36,12 @@ permalink: /linux/final/
                   <h3>20auto-upgrades</h3>
                   <p>Altere os valores de 1 para 0 no arquivo <code>20auto-upgrades</code> nas linhas:</p>
                   <pre><code>
-# Open                        
+# Open
 sudo vim /etc/apt/apt.conf.d/20auto-upgrades
 
 # Edit
 APT::Periodic::Update-Package-Lists "0";
-APT::Periodic::Unattended-Upgrade "0";                        
+APT::Periodic::Unattended-Upgrade "0";
                   </code></pre>
 
                   <h3>Atualizações autônomas</h3>
@@ -63,11 +63,11 @@ sudo systemctl disable --now unattended-upgrade.service
                   </div>
 
                   <h3>Criando backup do perfil</h3>
-                  <p>Fazendo a cópia do perfil para ser o padrão:</p>
+                  <p>Fazendo a cópia do perfil padrão:</p>
                   <pre><code>
 sudo rm -rf /home/resetuser
-sudo mkdir /home/resetuser
-sudo cp -r /home/padawan/. /home/resetuser
+sudo mkdir -p /home/resetuser
+sudo cp -a /home/padawan/. /home/resetuser/
                   </code></pre>
 
                   <h3>Script de restauração do perfil</h3>
