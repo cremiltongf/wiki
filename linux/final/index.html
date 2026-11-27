@@ -74,29 +74,55 @@ sudo cp -a /home/padawan/. /home/resetuser/
                   <p>Crie o arquivo <code>/sbin/reset-user.sh</code> e adicione:</p>
                   <pre><code>
 #!/bin/sh
-# Remove Profile Folders
-rm -rf /home/padawan/Área\ de\ trabalho /home/padawan/Documentos /home/padawan/Downloads /home/padawan/Imagens /home/padawan/Modelos /home/padawan/Músicas /home/padawan/Público /home/padawan/Vídeos /home/padawan/.config /home/padawan/.local /home/padawan/.themes /home/padawan/.pki
+set -e
 
-# Create Profile Folders
-mkdir /home/padawan/Área\ de\ trabalho /home/padawan/Documentos /home/padawan/Downloads /home/padawan/Imagens /home/padawan/Modelos /home/padawan/Músicas /home/padawan/Público /home/padawan/Vídeos /home/padawan/.config /home/padawan/.local /home/padawan/.themes /home/padawan/.pki
+USER_HOME="/home/padawan"
+TEMPLATE_DIR="/home/resetuser"
 
-# Remove and Create Apps Folders
-rm -rf /home/padawan/.var/app/com.microsoft.Edge /home/padawan/.var/app/com.google.Chrome
-mkdir /home/padawan/.var/app/com.microsoft.Edge /home/padawan/.var/app/com.google.Chrome
+# Garante que a pasta de backup/template existe antes de apagar qualquer coisa
+if [ ! -d "$TEMPLATE_DIR" ]; then
+    echo "Erro: Diretório $TEMPLATE_DIR não encontrado." >&2
+    exit 1
+fi
 
-# Restore Files Defaults
-echo "Rellou guys!" > /home/padawan/.bash_history
-cp -r /home/resetuser/Área\ de\ trabalho/. /home/padawan/Área\ de\ trabalho
-cp -r /home/resetuser/Imagens/. /home/padawan/Imagens
-cp -r /home/resetuser/.config/. /home/padawan/.config
-cp -r /home/resetuser/.local/. /home/padawan/.local
-cp -r /home/resetuser/.themes/. /home/padawan/.themes
-cp -r /home/resetuser/.pki/. /home/padawan/.pki
-cp -r /home/resetuser/.var/app/com.microsoft.Edge/. /home/padawan/.var/app/com.microsoft.Edge
-cp -r /home/resetuser/.var/app/com.google.Chrome/. /home/padawan/.var/app/com.google.Chrome
+# Encerra processos restantes do usuário padawan para liberar arquivos
+pkill -KILL -u padawan 2>/dev/null || true
 
-# Restore Permissions
-chown -R padawan /home/padawan
+# Remove e recria pastas principais do perfil
+DIRS="
+Área de trabalho
+Documentos
+Downloads
+Imagens
+Modelos
+Músicas
+Público
+Vídeos
+.config
+.local
+.themes
+.pki
+.var/app/com.google.Chrome
+.var/app/com.microsoft.Edge
+.var/app/org.mozilla.firefox
+"
+
+IFS='
+'
+for dir in $DIRS; do
+    rm -rf "$USER_HOME/$dir"
+    mkdir -p "$USER_HOME/$dir"
+    if [ -d "$TEMPLATE_DIR/$dir" ]; then
+        cp -a "$TEMPLATE_DIR/$dir/." "$USER_HOME/$dir/"
+    fi
+done
+unset IFS
+
+# Limpa histórico do terminal
+echo "Rellou guys!" > "$USER_HOME/.bash_history"
+
+# Restaura permissões (garante que sempre será executado)
+chown -R padawan:padawan "$USER_HOME"
                   </code></pre>
 
                   <h3>Permissão de execução</h3>
