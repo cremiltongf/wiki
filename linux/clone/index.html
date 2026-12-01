@@ -19,7 +19,7 @@ permalink: /linux/clone/
 
                   <h2 id="l-hostname">Alterar Hostname</h2>
                   <pre><code>
-#new name                  
+#new name
 sudo hostnamectl set-hostname Your-New-Name
 #new hostname your local IP
 sudo vim /etc/hosts
@@ -61,17 +61,6 @@ sudo vim /etc/hosts
                               </tr>
                         </tbody>
                   </table>
-
-                  <h2 id="l-activerestore">Restore Profile</h2>
-                  <h3>Habilitando o serviço</h3>
-                  <pre><code>
-sudo systemctl enable reset-user.service
-                  </code></pre>
-
-                  <h3>Desabilitando o serviço</h3>
-                  <pre><code>
-sudo systemctl disable reset-user.service
-                  </code></pre>
 
                   <div class="container mt-5">
                         <div class="row">

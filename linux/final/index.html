@@ -148,10 +148,28 @@ TimeoutStopSec=120
 WantedBy=multi-user.target
                   </code></pre>
 
-                  <h3>Habilitando o serviço</h3>
+                  <h3>Gerenciando o serviço</h3>
                   <pre><code>
-sudo systemctl enable reset-user.service
+# Habilita
+sudo systemctl enable --now reset-user.service
+
+# Desabilita
+sudo systemctl disable --now reset-user.service
                   </code></pre>
+
+                  <div class="alert alert-info d-flex align-items-center" role="alert">
+                        <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Info:">
+                              <use xlink:href="#info-fill" />
+                        </svg>
+                        <div> Como o comando <code>disable --now</code> executa o <code>ExecStop</code> imediatamente,
+                              faça isso
+                              antes de realizar
+                              as mudanças/manutenção
+                              no perfil <b>padawan</b> (com o usuário <b>padawan</b> deslogado), nunca depois de já ter
+                              feito as
+                              alterações.
+                        </div>
+                  </div>
 
                   <p>Referência: <a
                               href="https://docs.redhat.com/pt-br/documentation/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/unit-file-structure_working-with-systemd-unit-files#unit-file-structure_working-with-systemd-unit-files">3.5.2.
