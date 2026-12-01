@@ -47,7 +47,11 @@ APT::Periodic::Unattended-Upgrade "0";
                   <h3>Atualizações autônomas</h3>
                   <p>Desative o serviço de atualizações autônomas permanentemente:</p>
                   <pre><code>
-sudo systemctl disable --now unattended-upgrade.service
+# Disable
+sudo systemctl disable --now unattended-upgrades.service
+
+# Active
+sudo systemctl enable --now unattended-upgrades.service
                   </code></pre>
 
                   <h2 id="l-history">Histórico de Navegação</h2>
@@ -150,10 +154,10 @@ WantedBy=multi-user.target
 
                   <h3>Gerenciando o serviço</h3>
                   <pre><code>
-# Habilita
+# Active
 sudo systemctl enable --now reset-user.service
 
-# Desabilita
+# Disable
 sudo systemctl disable --now reset-user.service
                   </code></pre>
 
