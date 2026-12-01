@@ -49,9 +49,11 @@ APT::Periodic::Unattended-Upgrade "0";
                   <pre><code>
 # Disable
 sudo systemctl disable --now unattended-upgrades.service
+sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer
 
 # Active
 sudo systemctl enable --now unattended-upgrades.service
+sudo systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
                   </code></pre>
 
                   <h2 id="l-history">Histórico de Navegação</h2>
