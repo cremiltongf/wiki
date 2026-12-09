@@ -14,7 +14,7 @@ permalink: /linux/
             <main class="col-12 col-lg-8 mb-5">
                   <h1>{{ page.title }}</h1>
                   <p class="lead">
-                        Configuração padrão do Sistema Operacional Linux Zorin OS.
+                        Configuração padrão do Sistema Operacional Linux Zorin OS (baseado no Ubuntu 24.04 LTS).
                   </p>
 
                   <h2 id="l-isolinux">ISO Linux</h2>
@@ -66,7 +66,7 @@ sudo mv /home/padawan/Downloads/CA_SSL.crt /usr/local/share/ca-certificates && s
                   <h2 id="l-update">Linux Update</h2>
                   <p>Instale todas as atualizações.</p>
                   <pre><code>
-sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get dist-upgrade -y && sudo flatpak update -y
+sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get dist-upgrade -y && flatpak update -y
                   </code></pre>
 
                   <h2 id="l-shutdown">Desligamento automático</h2>
@@ -80,14 +80,6 @@ sudo crontab -e
                         <pre><code>
 10 23 * * * /sbin/shutdown -h now
                   </code></pre>
-                        <div class="alert alert-info d-flex align-items-center" role="alert">
-                              <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Info:">
-                                    <use xlink:href="#info-fill" />
-                              </svg>
-                              <div>
-                                    Economia de energia, nunca é demais!
-                              </div>
-                        </div>
                   </div>
 
                   <div class="container mt-5">
